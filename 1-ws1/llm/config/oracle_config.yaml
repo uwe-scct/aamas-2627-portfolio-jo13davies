@@ -1,0 +1,75 @@
+# Oracle Workflow Configuration
+
+# API Configuration
+api:
+  provider: "google"
+  model: "gemini-2.5-flash"
+  api_key: ""  # Replace with your API key
+
+# Chat Formatting Configuration
+chat_format:
+  user_question:
+    icon: "📝"
+    title: "User Question"
+    color: "cyan"
+    style: "cyan"
+  
+  llm_response:
+    icon: "🤖"
+    title: "LLM Response"
+    color: "green"
+    style: "green"
+  
+  oracle_feedback:
+    icon: "🔄"
+    title: "Oracle Feedback"
+    color: "yellow"
+    style: "yellow"
+  
+  evaluation_correct:
+    icon: "✅"
+    title: "Oracle Evaluation"
+    color: "green"
+    style: "green"
+    grade: "Correct"
+  
+  evaluation_incorrect:
+    icon: "❌"
+    title: "Oracle Evaluation"
+    color: "red"
+    style: "red"
+    grade: "Incorrect"
+  
+  context_info:
+    icon: "📚"
+    title: "Context Added"
+    color: "magenta"
+    style: "italic magenta"
+  
+  workflow_complete:
+    title: "Workflow Complete"
+    color: "blue"
+    style: "bold green"
+
+# Workflow Configuration
+workflow:
+  routes:
+    accepted: "Accepted"
+    rejected: "Rejected + Feedback"
+  
+  evaluation:
+    criteria: "a concrete answer is given"
+
+# Example Scenarios
+examples:
+  without_context:
+    title: "Oracle Workflow WITHOUT Context"
+    color: "blue"
+    question: "Where is Morgan from?"
+    context: ""
+  
+  with_context:
+    title: "Oracle Workflow WITH Context"
+    color: "magenta"
+    question: "Where is Morgan from?"
+    context: "Pirates of the 17th Century"

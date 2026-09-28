@@ -1,0 +1,94 @@
+# Bridge Assessment Workflow Configuration
+
+# API Configuration
+api:
+  provider: "google"
+  model: "gemini-2.5-flash"
+  api_key: ""  # Replace with your API key
+
+# Paths Configuration
+paths:
+  docs_folder: "llm/data/"
+
+# Chat Formatting Configuration
+chat_format:
+  user_task:
+    icon: "📋"
+    title: "Assessment Task"
+    color: "cyan"
+    style: "cyan"
+  
+  docs_loaded:
+    icon: "📚"
+    title: "Documents Loaded"
+    color: "blue"
+    style: "blue"
+  
+  screening_officer:
+    icon: "🔍"
+    title: "Document Screening Officer"
+    color: "green"
+    style: "green"
+  
+  screening_checker:
+    icon: "✓"
+    title: "Screening Checker"
+    color: "yellow"
+    style: "yellow"
+  
+  screening_feedback:
+    icon: "🔄"
+    title: "Screening Feedback"
+    color: "orange"
+    style: "orange"
+  
+  evaluation_accepted:
+    icon: "✅"
+    title: "Screening Evaluation"
+    color: "green"
+    style: "green"
+  
+  evaluation_rejected:
+    icon: "❌"
+    title: "Screening Evaluation"
+    color: "red"
+    style: "red"
+  
+  orchestrator:
+    icon: "🎯"
+    title: "Task Orchestrator"
+    color: "magenta"
+    style: "magenta"
+  
+  specialist:
+    icon: "🔧"
+    title: "Condition Specialist"
+    color: "purple"
+    style: "purple"
+  
+  synthesiser:
+    icon: "📊"
+    title: "Report Synthesiser"
+    color: "blue"
+    style: "blue"
+  
+  workflow_complete:
+    title: "Assessment Complete"
+    color: "green"
+    style: "bold green"
+
+# Workflow Configuration
+workflow:
+  routes:
+    accepted: "Accepted"
+    rejected: "Rejected + Feedback"
+  
+  screening:
+    requirements: "concise, relevant, well supported and organised per perspective of condition of the bridge e.g. drainage, structural"
+
+# Scenario
+scenarios:
+  maintenance_assessment:
+    title: "Bridge Maintenance Assessment"
+    color: "blue"
+    task: "Determine maintenance timeframe for the bridge based on the condition of surface and drainage at March 2026"

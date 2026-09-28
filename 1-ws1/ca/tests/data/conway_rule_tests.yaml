@@ -1,0 +1,71 @@
+conway_rule_tests:
+  # Truth table format: [cell_state, neighbours, expected_result]
+  # More concise and directly maps inputs to outputs
+  rule_logic:
+    - [1, 0, 0]  # Alive, 0 neighbours -> Dies (underpopulation)
+    - [1, 1, 0]  # Alive, 1 neighbour -> Dies (underpopulation)
+    - [1, 2, 1]  # Alive, 2 neighbours -> Survives
+    - [1, 3, 1]  # Alive, 3 neighbours -> Survives
+    - [1, 4, 0]  # Alive, 4 neighbours -> Dies (overpopulation)
+    - [1, 5, 0]  # Alive, 5 neighbours -> Dies (overpopulation)
+    - [1, 6, 0]  # Alive, 6 neighbours -> Dies (overpopulation)
+    - [1, 7, 0]  # Alive, 7 neighbours -> Dies (overpopulation)
+    - [1, 8, 0]  # Alive, 8 neighbours -> Dies (overpopulation)
+    - [0, 0, 0]  # Dead, 0 neighbours -> Stays dead
+    - [0, 1, 0]  # Dead, 1 neighbour -> Stays dead
+    - [0, 2, 0]  # Dead, 2 neighbours -> Stays dead
+    - [0, 3, 1]  # Dead, 3 neighbours -> Becomes alive (birth)
+    - [0, 4, 0]  # Dead, 4 neighbours -> Stays dead
+    - [0, 5, 0]  # Dead, 5 neighbours -> Stays dead
+    - [0, 6, 0]  # Dead, 6 neighbours -> Stays dead
+    - [0, 7, 0]  # Dead, 7 neighbours -> Stays dead
+    - [0, 8, 0]  # Dead, 8 neighbours -> Stays dead
+
+  rule_properties:
+    name: "Conway_B3_S23"
+    survival_rules: [2, 3]
+    birth_rules: [3]
+
+  pattern_tests:
+    - name: "blinker_oscillator"
+      description: "Test blinker pattern (period-2 oscillator)"
+      initial_grid:
+        - [0, 0, 0, 0, 0]
+        - [0, 0, 1, 0, 0]
+        - [0, 0, 1, 0, 0]
+        - [0, 0, 1, 0, 0]
+        - [0, 0, 0, 0, 0]
+      expected_grid:
+        - [0, 0, 0, 0, 0]
+        - [0, 0, 0, 0, 0]
+        - [0, 1, 1, 1, 0]
+        - [0, 0, 0, 0, 0]
+        - [0, 0, 0, 0, 0]
+      
+    - name: "block_still_life"
+      description: "Test block pattern (still life)"
+      initial_grid:
+        - [0, 0, 0, 0]
+        - [0, 1, 1, 0]
+        - [0, 1, 1, 0]
+        - [0, 0, 0, 0]
+      expected_grid:
+        - [0, 0, 0, 0]
+        - [0, 1, 1, 0]
+        - [0, 1, 1, 0]
+        - [0, 0, 0, 0]
+    
+    - name: "glider_step_one"
+      description: "Test glider pattern after one step"
+      initial_grid:
+        - [0, 0, 0, 0, 0]
+        - [0, 0, 1, 0, 0]
+        - [0, 0, 0, 1, 0]
+        - [0, 1, 1, 1, 0]
+        - [0, 0, 0, 0, 0]
+      expected_grid:
+        - [0, 0, 0, 0, 0]
+        - [0, 0, 0, 0, 0]
+        - [0, 1, 0, 1, 0]
+        - [0, 0, 1, 1, 0]
+        - [0, 0, 1, 0, 0]

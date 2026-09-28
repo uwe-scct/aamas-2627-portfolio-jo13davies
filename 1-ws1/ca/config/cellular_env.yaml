@@ -1,0 +1,34 @@
+# Cellular Automaton Environment Configuration
+
+
+# Environment definition
+# Symbols: '.' = dead cell, 'O' = alive cell
+grid:
+  - "................"
+  - "................"
+  - "................"
+  - "................"
+  - "....O..........."
+  - ".....O.........."
+  - "...OOO.........."
+  - "................"
+  - "................"
+  - "................"
+  - "................"
+  - "................"
+
+# Environment parameters (rule/algorithm-independent)
+max_iterations: 50        # Maximum number of iteration steps
+
+neighbourhood:
+  type: moore          # moore | von_neumann | custom
+  radius: 1
+  custom_offsets: []   # e.g., [[2,1],[1,2],...]
+
+boundary:
+  type: dead           # dead | wrap | mirror
+
+#default rule from the rule_registry
+rule_key: "B2/S2"
+  
+evolution_speed: 1.0       # Seconds between iterations (for visualisation)
