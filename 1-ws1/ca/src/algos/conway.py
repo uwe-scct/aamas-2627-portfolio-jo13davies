@@ -10,11 +10,15 @@ class ConwayRule(UpdateRule):
     def __init__(self):
         # TODO 3: Initialize the rule parameters for Conway's Game of Life
         
-        pass  # REPLACE THIS BLOCK
+        self.survival_rules = {2, 3}
+        self.birth_rules = {3}
 
     def __call__(self, grid: np.ndarray, row: int, col: int, neighbours: int) -> int:
         # TODO 4: Implement the complete state transition logic
-        pass  # REPLACE THIS BLOCK
+        if grid[row, col] == 1:
+            return 1 if neighbours in self.survival_rules else 0
+        else:
+            return 1 if neighbours in self.birth_rules else 0
 
     @property
     def name(self) -> str:

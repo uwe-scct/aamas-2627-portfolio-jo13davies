@@ -34,7 +34,7 @@ if __name__ == "__main__":
 
     # TODO 1: Register Conway rule in RULE_REGISTRY
     
-    pass  # REPLACE THIS LINE
+    RULE_REGISTRY['Conway_B3_S23'] = ConwayRule()
 
     rules = list(RULE_REGISTRY.values())  # Convert to list
 
@@ -65,7 +65,9 @@ if __name__ == "__main__":
 
         # TODO 2: Extract and log simulation metrics
         
-        pass  # REPLACE THIS LINE
+        iteration = info['iteration']
+        live_cells = info['live_cells']
+        logger.info(f"Step {step}: Iteration {iteration}, Live cells: {live_cells}")
 
         logger.debug(f"Current rule: {info.get('rule_name', 'unknown')}")
 

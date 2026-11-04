@@ -13,23 +13,28 @@ class CellularEnvironment(BaseCellularEnvironment):
     def step(self) -> Tuple[np.ndarray, bool, bool, Dict]:
         # TODO 5: Implement termination condition checking
         
-        truncated = False  # REPLACE THIS LINE
+        truncated = self.iteration >= self.max_iterations
 
         if truncated:
             return self.grid.copy(), False, truncated, {"reason": "max_iterations"}
 
         # TODO 6: Create a buffer grid for synchronous updates
         
-        new_grid = None  # REPLACE THIS LINE
+        new_grid = np.zeros_like(self.grid)
 
         # TODO 7: Implement the spatial iteration and rule application
         
-        pass  # REPLACE THIS BLOCK
+        for i in range(self.height):
+            for j in range(self.width):
+                neighbours = self._count_neighbours(i, j)
+                new_grid[i, j] = self.update_rule(self.grid, i, j, neighbours)
 
         # TODO 8: Update environment state and compute termination status
         
         pass  # REPLACE THIS BLOCK
-        terminated = False  # REPLACE THIS LINE
+        self.grid = new_grid
+        self.iteration += 1
+        terminated = self._is_terminated()
 
 
         return self.grid.copy(), terminated, truncated, self.get_state()

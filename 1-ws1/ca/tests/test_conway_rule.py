@@ -11,7 +11,9 @@ class TestConwayRule:
         properties = get_test_cases(conway_test_data, "rule_properties")
 
         # TODO 9: Validate rule properties against YAML spec
-        pass
+        assert conway_rule.name == properties['name']
+        assert conway_rule.survival_rules == set(properties['survival_rules'])
+        assert conway_rule.birth_rules == set(properties['birth_rules'])
 
     def test_rule_name_property(self, conway_rule, conway_test_data, get_test_cases):
         """Test that the name property returns correct value."""
@@ -129,7 +131,18 @@ class TestConwayRule:
             new_grid = np.zeros_like(initial)
 
             # TODO 10: Implement pattern evolution logic
-            pass # REPLACE THIS BLOCK
+            for i in range(height):
+                for j in range(width):
+                    neighbours = 0
+                    for di in [-1, 0, 1]:
+                        for dj in [-1, 0, 1]:
+                            if di == 0 and dj == 0:
+                                continue
+                            ni, nj = i + di, j + dj
+                            if 0 <= ni < height and 0 <= nj < width:
+                                neighbours += initial[ni, nj]
+
+                    new_grid[i, j] = conway_rule(initial, i, j, neighbours)
 
             assert np.array_equal(new_grid, expected), (
                 f"Pattern test '{pattern['name']}' failed: {pattern['description']}\n"
