@@ -65,6 +65,13 @@ class QLearningAgent(BaseAlgo):
         """
         
         # TODO 1: Initialise Q-table and hyperparameters 
+        self.q_table = np.zeros((state_size, action_size), dtype=np.float32)
+        self.learning_rate = learning_rate
+        self.discount_factor = discount_factor
+        self.epsilon = epsilon
+        self.epsilon_decay = epsilon_decay
+        self.epsilon_min = epsilon_min
+        self.action_size = action_size
         pass
 
     def get_action(self, state: int, training: bool = True, action_mask=None) -> int:
@@ -90,7 +97,23 @@ class QLearningAgent(BaseAlgo):
         
         """
         # TODO 2: Implement ε-greedy action selection with action masking 
-        pass
+        if action_mask is not None:
+            masked_q_values = self.q_table[state].copy()
+            masked_q_values[~action_mask] = -np.inf
+            if training and np.random.rand() < self.epsilon:
+                valid_actions = np.where(action_mask)[0]
+                if len(valid_actions) > 0:
+                    return np.random.choice(valid_actions)
+                else:
+                    return np.random.randint(self.action_size)
+            else:
+                return int(np.argmax(masked_q_values))
+        else:
+            if training and np.random.rand() < self.epsilon:
+                return np.random.randint(self.action_size)
+            else:
+                return int(np.argmax(self.q_table[state]))
+                pass
     
     
 
@@ -119,12 +142,26 @@ class QLearningAgent(BaseAlgo):
         
         """
         # TODO 3: Compute Q-learning target value 
+        if done:
+            target_value = reward
+        else:
+            if action_mask_next is not None:
+                masked_q_next = self.q_table[next_state].copy()
+                masked_q_next[~action_mask_next] = -np.inf
+                target_value = reward + self.discount_factor * np.max(masked_q_next)
+            else:
+                target_value = reward + self.discount_factor * np.max(self.q_table[next_state])
         pass
     
         # TODO 4: Apply TD update to Q-table (
+        current_q_value = self.q_table[state, action]
+        td_error = target_value - current_q_value
+        self.q_table[state, action] += self.learning_rate * td_error
         pass
     
         # TODO 5: Decay epsilon with lower bound 
+        if self.epsilon > self.epsilon_min:
+        self.epsilon *= self.epsilon_decay
         pass
 
     def get_state(self) -> dict:
@@ -141,6 +178,10 @@ class QLearningAgent(BaseAlgo):
         
         """
         # TODO 6: Serialise agent state for saving 
+        return {
+            'q_table': self.q_table.copy(),
+            'epsilon': float(self.epsilon)
+        }
         pass
 
     def set_state(self, state: dict) -> None:
@@ -161,6 +202,11 @@ class QLearningAgent(BaseAlgo):
         
         """
         # TODO 7: Restore agent state from saved dict 
+        loaded_q_table = state["q_table"]
+        if loaded_q_table.shape != self.q_table.shape:
+            raise ValueError(f"Q-table shape mismatch: expected {self.q_table.shape}, got {loaded_q_table.shape}")
+        self.q_table[...] = loaded_q_table
+        self.epsilon = float(state["epsilon"])
         pass
     
     def preprocess_observation(self, state_obs, env):

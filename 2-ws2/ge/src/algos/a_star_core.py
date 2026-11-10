@@ -63,6 +63,9 @@ class AStarAgent(BaseAlgo):
         float: The calculated step cost.
         """
         # TODO 1: Implement step cost calculation 
+        cell_symbol = self.env.grid[position[1]][position[0]]
+        reward = self.env.get_symbol_attribute(cell_symbol, "reward", 0.0)
+        return 1.0 - reward
    
     pass
     
@@ -83,6 +86,11 @@ class AStarAgent(BaseAlgo):
         
         """
         # TODO 2: Implement heuristic distance calculation 
+        dx = abs(position_a[0] - position_b[0])
+        dy = abs(position_a[1] - position_b[1])
+        if self.heuristic == "manhattan":
+            return dx + dy
+        return np.hypot(dx, dy)
    
     pass
 
@@ -111,6 +119,26 @@ class AStarAgent(BaseAlgo):
         list: Optimal path as list of position tuples, or empty list if no path exists
         """
         # TODO 3: Implement the core A* search algorithm
+        open_queue = [(0, 0, start, [start])]
+        closed_set = set()
+        g_scores = {start: 0}
+        while open_queue:
+            f_score, g_current, current_pos, path_to_current = heapq.heappop(open_queue)
+            if current_pos in closed_set:
+                continue
+            if current_pos == goal:
+                return path_to_current
+            closed_set.add(current_pos)
+            for neighbour_pos in self.env.get_neighbours(current_pos):
+                step_cost = self._calculate_step_cost(neighbour_pos)
+                tentative_g = g_current + step_cost
+                if neighbour_pos not in g_scores or tentative_g < g_scores[neighbour_pos]:
+                    g_scores[neighbour_pos] = tentative_g
+                    h_score = self._heuristic_distance(neighbour_pos, goal)
+                    f_score = tentative_g + h_score
+                    new_path = path_to_current + [neighbour_pos]
+                    heapq.heappush(open_queue, (f_score, tentative_g, neighbour_pos, new_path))
+        return []
        
     pass
 
@@ -136,6 +164,22 @@ class AStarAgent(BaseAlgo):
         Returns random action if pathfinding fails    
         """
         # TODO 4: Implement action selection and replanning logic
+        if not self.env.goal_positions:
+            return np.random.randint(4)
+        closest_goal = min(self.env.goal_positions, key=lambda goal: self._heuristic_distance(position, goal))
+        needs_replanning = (not self.path or self.path_index >= len(self.path) - 1 or position != self.path[self.path_index])
+        if needs_replanning:
+            self.path = self._find_path(position, closest_goal)
+            self.path_index = 0
+        if self.path and self.path_index + 1 < len(self.path):
+            next_position = self.path[self.path_index + 1]
+            self.path_index += 1
+            dx = next_position[0] - position[0]
+            dy = next_position[1] - position[1]
+            for action_idx, (delta_x, delta_y) in enumerate(self.env.ACTION_DELTAS):
+                if (dx, dy) == (delta_x, delta_y):
+                    return action_idx
+        return np.random.randint(self.env.get_action_space_size())
         
         pass 
         
@@ -151,5 +195,5 @@ class AStarAgent(BaseAlgo):
         tuple: The (x, y) position of the agent
         """
         # TODO 5: Implement observation preprocessing 
-        
+        return state_obs["position"]
     pass
