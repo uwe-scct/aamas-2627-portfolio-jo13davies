@@ -161,7 +161,7 @@ class QLearningAgent(BaseAlgo):
     
         # TODO 5: Decay epsilon with lower bound 
         if self.epsilon > self.epsilon_min:
-        self.epsilon *= self.epsilon_decay
+            self.epsilon *= self.epsilon_decay
         pass
 
     def get_state(self) -> dict:
